@@ -34,6 +34,11 @@
                 }
             }
             Console.WriteLine($"3. b, feladat: Legmagasabb diák: " + $"{legmagasabb.Név}, magasság: {legmagasabb.Magasság} cm ");
+
+            foreach (var d in list)
+            {
+                Console.WriteLine(d.Név+": "+ d.BMI() );
+            }
         }
     }
 }

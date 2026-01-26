@@ -25,5 +25,27 @@ namespace KE_BMI
         {
             return $"{Név} {Életkor}éves {Magasság}cm {Testsúly}kg";
         }
+
+        public string BMI()
+        {
+            double magassagm = Magasság / 100.0;
+            double BMI = Testsúly / (magassagm * magassagm);
+            if (BMI < 18.5)
+            {
+                return "Sovány";
+            }
+            else if (BMI < 25)
+            {
+                return "Normál";
+            }
+            else if (BMI < 30)
+            {
+                return "Túlsúlyos";
+            }
+            else
+            {
+                return "Elhízott";
+            }
+        }
     }
 }
