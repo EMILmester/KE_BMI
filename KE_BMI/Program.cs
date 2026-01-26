@@ -79,7 +79,15 @@
                 Console.WriteLine("5. c, feladat: Nincs.");
             }
 
+            string fajlba = "nev;bmi\n";
+            foreach (var d in list)
+            {
+                double magassagm = d.Magasság / 100.0;
+                double BMI = d.Testsúly / (magassagm * magassagm);
 
+                fajlba += $"{d.Név};{BMI:F1}\n";
+            }
+            File.WriteAllText("bmi2.txt", fajlba);
 
         }
     }
