@@ -47,6 +47,16 @@
             }
             atlag /= list.Count;
             Console.WriteLine($"5. a, feladat: Átlagos testsúly:" + $"{atlag:F1} kg");
+
+            int atlagsuly = 0;
+            foreach (var d in list)
+            {
+                if (d.BMI() == "Normál")
+                {
+                    atlagsuly++;
+                }
+            }
+            Console.WriteLine($"5. b, feladat: Egészséges diákok száma: {atlagsuly} darab");
         }
     }
 }
