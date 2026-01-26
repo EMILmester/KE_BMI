@@ -2,19 +2,19 @@
 {
     internal class Program
     {
-        static void Main(string[] args) 
+        static void Main(string[] args)
         {
             List<Diák> list = new List<Diák>();
-            var sorok=File.ReadAllLines("BMI.txt", System.Text.Encoding.Latin1).Skip(1);
+            var sorok = File.ReadAllLines("BMI.txt", System.Text.Encoding.Latin1).Skip(1);
             foreach (var sor in sorok)
             {
                 //Console.WriteLine(sor);
-                string[] darabok=sor.Split(';');
+                string[] darabok = sor.Split(';');
                 string név = darabok[0];
                 int életkor = int.Parse(darabok[1]);
                 int magasság = int.Parse(darabok[2]);
                 int testsúly = int.Parse(darabok[3]);
-                Diák d=new Diák(név, életkor, magasság, testsúly);
+                Diák d = new Diák(név, életkor, magasság, testsúly);
                 list.Add(d);
             }
 
@@ -26,9 +26,9 @@
             Console.WriteLine($"3. a, feladat: A diákok száma: {list.Count}");
 
             Diák legmagasabb = list[0];
-            foreach (var diak in list) 
+            foreach (var diak in list)
             {
-                if(diak.Magasság > legmagasabb.Magasság)
+                if (diak.Magasság > legmagasabb.Magasság)
                 {
                     legmagasabb = diak;
                 }
@@ -37,7 +37,7 @@
 
             foreach (var d in list)
             {
-                Console.WriteLine(d.Név+": "+ d.BMI() );
+                Console.WriteLine(d.Név + ": " + d.BMI());
             }
 
             double atlag = 0;
@@ -57,6 +57,30 @@
                 }
             }
             Console.WriteLine($"5. b, feladat: Egészséges diákok száma: {atlagsuly} darab");
+
+
+            bool van = false;
+
+            foreach (var d in list)
+            {
+                if (d.Név == "Tóth Éva")
+                {
+                    van = true;
+                    break;
+                }
+            }
+
+            if (van)
+            {
+                Console.WriteLine("5. c, feladat: Van.");
+            }
+            else
+            {
+                Console.WriteLine("5. c, feladat: Nincs.");
+            }
+
+
+
         }
     }
 }
