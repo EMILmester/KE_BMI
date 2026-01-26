@@ -2,13 +2,13 @@
 {
     internal class Program
     {
-        static void Main(string[] args)
+        static void Main(string[] args) 
         {
             List<Diák> list = new List<Diák>();
             var sorok=File.ReadAllLines("BMI.txt", System.Text.Encoding.Latin1).Skip(1);
             foreach (var sor in sorok)
             {
-                Console.WriteLine(sor);
+                //Console.WriteLine(sor);
                 string[] darabok=sor.Split(';');
                 string név = darabok[0];
                 int életkor = int.Parse(darabok[1]);
@@ -17,6 +17,23 @@
                 Diák d=new Diák(név, életkor, magasság, testsúly);
                 list.Add(d);
             }
+
+            foreach (var d in list)
+            {
+                Console.WriteLine(d);
+            }
+            Console.WriteLine("-----------");
+            Console.WriteLine($"3. a, feladat: A diákok száma: {list.Count}");
+
+            Diák legmagasabb = list[0];
+            foreach (var diak in list) 
+            {
+                if(diak.Magasság > legmagasabb.Magasság)
+                {
+                    legmagasabb = diak;
+                }
+            }
+            Console.WriteLine($"3. b, feladat: Legmagasabb diák: " + $"{legmagasabb.Név}, magasság: {legmagasabb.Magasság} cm ");
         }
     }
 }
