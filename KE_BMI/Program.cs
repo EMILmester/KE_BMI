@@ -87,7 +87,7 @@
 
                 fajlba += $"{d.Név};{BMI:F1}\n";
             }
-            File.WriteAllText("bmi2.txt", fajlba);
+            File.WriteAllText("Egészséges.txt", fajlba);
 
         }
     }
